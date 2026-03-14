@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jump Game</title>
+<style>
+body{
+text-align:center;
+background:black;
+color:white;
+font-family:Arial;
+}
+#player{
+width:50px;
+height:50px;
+background:red;
+position:absolute;
+bottom:0;
+left:50px;
+}
+#obstacle{
+width:40px;
+height:40px;
+background:yellow;
+position:absolute;
+bottom:0;
+right:0;
+animation:move 2s infinite linear;
+}
+@keyframes move{
+from{right:-40px;}
+to{right:100%;}
+}
+</style>
+</head>
+
+<body>
+
+<h2>Jump Game</h2>
+<p>Tap screen or press SPACE</p>
+
+<div id="player"></div>
+<div id="obstacle"></div>
+
+<script>
+let player = document.getElementById("player");
+
+document.addEventListener("keydown", function(e){
+if(e.code=="Space"){
+player.style.bottom="120px";
+setTimeout(()=>{
+player.style.bottom="0";
+},500);
+}
+});
+</script>
+
+</body>
+</html>
